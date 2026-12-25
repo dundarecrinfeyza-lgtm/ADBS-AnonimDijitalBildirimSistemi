@@ -25,7 +25,8 @@ const TURLER = [
 const YERLER = [
   "Sınıf içi", "Koridor veya merdiven", "Tuvalet", "Okul bahçesi",
   "Kantin veya yemekhane", "Spor salonu, soyunma odası",
-  "Servis veya okul yolu", "İnternet, telefon, grup sohbeti"
+  "Servis veya okul yolu", "İnternet, telefon, grup sohbeti",
+  "Emin değilim, yeri değişiyor"
 ];
 
 const KIMLER = [
@@ -200,9 +201,27 @@ function adimGecerliMi(no) {
     return uyar("Her iki soruyu da işaretle.");
   if (no === 3 && !secili("rol"))  return uyar("Bir seçenek işaretle.");
   if (no === 4 && !secili("tur"))  return uyar("En az bir seçenek işaretle.");
+  if (no === 5 && !secili("yer"))  return uyar("En az bir seçenek işaretle. Emin değilsen son seçeneği kullan.");
+  if (no === 6 && !secili("kim"))  return uyar("En az bir seçenek işaretle. Bilmiyorsan son seçeneği kullan.");
   if (no === 7 && !(secili("sik") && secili("sur")))
     return uyar("Her iki soruyu da işaretle.");
-  if (no === 9 && !secili("bil"))  return uyar("Bir seçenek işaretle.");
+  if (no === 8 && !secili("etk"))  return uyar("En az bir seçenek işaretle. Etkilenmediysen son seçeneği kullan.");
+
+  if (no === 9) {
+    if (!secili("bil")) return uyar("Bir seçenek işaretle.");
+    const hayir = Number(document.querySelector('input[name="bil"]:checked').value) === 2;
+    if (hayir && !secili("ned")) return uyar("Anlatmana engel olanı en az bir seçenekle işaretle.");
+    if (!hayir && !secili("snc")) return uyar("Anlattıktan sonra ne olduğunu işaretle.");
+  }
+
+  if (no === 12) {
+    const eksik = DEGERLENDIRME.filter(([ad]) => !secili("d_" + ad));
+    if (eksik.length) {
+      const ilk = document.querySelector('input[name="d_' + eksik[0][0] + '"]');
+      if (ilk) ilk.closest("div").scrollIntoView({ behavior: "smooth", block: "center" });
+      return uyar(eksik.length + " madde boş kaldı. Hepsini 1-5 arası puanla.");
+    }
+  }
   return true;
 }
 
