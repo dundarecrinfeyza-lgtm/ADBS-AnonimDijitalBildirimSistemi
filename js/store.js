@@ -54,12 +54,12 @@ const Store = (function () {
         "apikey": CONFIG.supabaseAnonKey,
         "Authorization": "Bearer " + (sessionStorage.getItem("gs_token") || CONFIG.supabaseAnonKey),
         "Content-Type": "application/json",
-        "Prefer": "return=representation",
         ...(secenekler.headers || {})
       }
     });
     if (!yanit.ok) throw new Error("Sunucu hatası: " + yanit.status);
-    return yanit.status === 204 ? null : yanit.json();
+    const govde = await yanit.text();
+    return govde ? JSON.parse(govde) : null;
   }
 
   return {
@@ -98,7 +98,11 @@ const Store = (function () {
       };
 
       if (sunucuModu) {
-        await istek("bildirimler", { method: "POST", body: JSON.stringify(kayit) });
+        await istek("bildirimler", {
+          method: "POST",
+          body: JSON.stringify(kayit),
+          headers: { "Prefer": "return=minimal" }
+        });
       } else {
         const liste = yerelOku();
         liste.push(kayit);
@@ -132,7 +136,8 @@ const Store = (function () {
       if (sunucuModu) {
         await istek("bildirimler?id=eq." + id, {
           method: "PATCH",
-          body: JSON.stringify({ yanit: metin, durum: "yanitlandi" })
+          body: JSON.stringify({ yanit: metin, durum: "yanitlandi" }),
+          headers: { "Prefer": "return=minimal" }
         });
       } else {
         const liste = yerelOku();
