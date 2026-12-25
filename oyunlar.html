@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oyunlar - ADBS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="kabarciklar" id="kabarciklar" aria-hidden="true"></div>
+
+<header class="ust">
+  <div class="ust-ic">
+    <h1>ADBS</h1>
+    <nav class="menu">
+      <a href="index.html">Bildirim</a>
+      <a href="yanitlarim.html">Yanıtım</a>
+    </nav>
+    <p class="alt">Anonim Dijital Bilgi Sistemi &middot; Oyunlar</p>
+  </div>
+</header>
+
+<main>
+
+  <section id="secimEkrani">
+    <div class="hero gel">
+      <div class="hero-yazi">
+        <h2>Üç oyun. Rekorunu kır.</h2>
+        <p>Hiçbiri senden bir şey anlatmanı istemiyor. Sadece oyna.
+           İstersen sonra bildirim ekranına geçersin.</p>
+        <div class="rozet-sirasi" id="rozetSirasi"></div>
+      </div>
+      <svg class="maskot" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="og" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%"  stop-color="#06b6d4"/>
+            <stop offset="100%" stop-color="#2563eb"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="46" fill="url(#og)"/>
+        <circle cx="60" cy="60" r="46" fill="#fff" opacity=".14"/>
+        <ellipse class="goz" cx="45" cy="52" rx="6.5" ry="8" fill="#fff"/>
+        <ellipse class="goz" cx="75" cy="52" rx="6.5" ry="8" fill="#fff"/>
+        <circle class="bebek" cx="46.5" cy="54" r="3.2" fill="#0b2545"/>
+        <circle class="bebek" cx="76.5" cy="54" r="3.2" fill="#0b2545"/>
+        <path d="M44 72c4.5 6.4 11 9.4 16 9.4s11.5-3 16-9.4" stroke="#fff" stroke-width="5"
+              stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="oyun-kart-liste gel2">
+      <div class="oyun-secim" data-oyun="sohbet">
+        <span class="simge">💬</span>
+        <h3>Grup Sohbeti</h3>
+        <p>Sınıf grubunda bir şey başlıyor. Sohbet akıyor, sen ne yazacaksın?
+           Beklersen sensiz devam eder.</p>
+        <span class="en-iyi" id="enIyiSohbet"></span>
+      </div>
+      <div class="oyun-secim" data-oyun="senaryo">
+        <span class="simge">🤔</span>
+        <h3>Ne Yapardın?</h3>
+        <p>Beş durum, üçer seçenek. Hangisi gerçekten işe yarar?</p>
+        <span class="en-iyi" id="enIyiSenaryo"></span>
+      </div>
+      <div class="oyun-secim" data-oyun="mit">
+        <span class="simge">⚡</span>
+        <h3>Doğru mu, Yanlış mı?</h3>
+        <p>Her soru için 8 saniyen var. Seriyi kaç soru sürdürebilirsin?</p>
+        <span class="en-iyi" id="enIyiMit"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="oyunSohbet" class="gizli">
+    <div class="oyun-kutu">
+      <div class="oyun-ust">
+        <h2>💬 Grup Sohbeti</h2>
+        <span class="puan-rozet" id="sohbetRozet">Sohbet <span id="sohbetSahne">1</span> / <span id="sohbetToplam">4</span></span>
+      </div>
+      <p class="ipucu">Sohbetler gerçek zamanlı akıyor. Her oyunda 20 kurgudan rastgele
+      dördü gelir. Seçeneklerden birini tıkla &mdash; ya da hiçbir şey yapma. İkisi de bir karar.</p>
+
+      <div class="sohbet-sarma">
+        <div class="sohbet-baslik">
+          <span class="simge">👥</span>
+          <span id="sohbetGrup">10-B Sınıf Grubu</span>
+        </div>
+        <div class="sohbet" id="sohbet"></div>
+      </div>
+
+      <div class="secim-alani gizli" id="secimAlani">
+        <div class="secim-sure"><i id="secimSureCubuk"></i></div>
+        <p class="secim-uyari" id="secimUyari">Ne yazacaksın?</p>
+        <div class="secenekler" id="sohbetSecenek"></div>
+      </div>
+
+      <div class="dugme-sirasi">
+        <button type="button" class="ikincil" data-cikis>Oyunlara dön</button>
+        <button type="button" class="sag" id="sohbetBasla">Sohbete gir</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="oyunSenaryo" class="gizli">
+    <div class="oyun-kutu">
+      <div class="oyun-ust">
+        <h2>🤔 Ne Yapardın?</h2>
+        <span class="puan-rozet" id="senaryoRozet">
+          <span id="senaryoNo">1</span> / <span id="senaryoTop">5</span></span>
+      </div>
+      <div class="nokta-sirasi" id="senaryoNoktalar"></div>
+      <div class="senaryo" id="senaryoMetin"></div>
+      <div class="secenekler" id="senaryoSecenek" style="margin-top:16px"></div>
+      <div id="senaryoGeri"></div>
+      <div class="dugme-sirasi">
+        <button type="button" class="ikincil" data-cikis>Oyunlara dön</button>
+        <button type="button" class="sag gizli" id="senaryoIleri">Devam</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="oyunMit" class="gizli">
+    <div class="oyun-kutu">
+      <div class="oyun-ust">
+        <h2>⚡ Doğru mu, Yanlış mı?</h2>
+        <span class="puan-rozet" id="mitRozet">Doğru: <span id="mitPuan">0</span></span>
+      </div>
+      <p class="seri" id="mitSeri">Seri: 0</p>
+      <div class="mit-kart" id="mitKart"></div>
+      <div class="sure-cubuk"><i id="mitSureCubuk"></i></div>
+      <div class="dugme-sirasi">
+        <button type="button" id="mitDogru">Doğru</button>
+        <button type="button" id="mitYanlis" class="ikincil">Yanlış</button>
+      </div>
+      <div id="mitGeri"></div>
+      <div class="dugme-sirasi">
+        <button type="button" class="ikincil" data-cikis>Oyunlara dön</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sonEkran" class="gizli">
+    <div class="oyun-kutu">
+      <h2 id="sonBaslik"></h2>
+      <p id="sonMetin"></p>
+      <div class="olcer gizli" id="sonOlcer">
+        <div class="olcer-satir">
+          <span>Hedefteki kişi ne hissetti</span>
+          <span class="olcer-cubuk destek"><i id="olcerDestek"></i></span>
+        </div>
+        <div class="olcer-satir">
+          <span>Senin aldığın risk</span>
+          <span class="olcer-cubuk risk"><i id="olcerRisk"></i></span>
+        </div>
+      </div>
+      <p id="sonRekor" class="ipucu"></p>
+      <div class="iyi-kutu">
+        Oyunlar gerçek hayatın yerine geçmez. Okulda seni rahatsız eden bir şey varsa
+        bildirim ekranından adını vermeden anlatabilirsin.
+      </div>
+      <div class="dugme-sirasi">
+        <button type="button" class="ikincil" data-cikis>Oyunlara dön</button>
+        <a href="index.html"><button type="button">Bildirim ekranına git</button></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>ADBS</strong> &middot; Anonim Dijital Bilgi Sistemi &middot; TÜBİTAK 2204-A proje çalışması<br>
+  Acil durumda <strong>ALO 183</strong> &middot; <strong>112</strong>
+</footer>
+
+<script src="js/arkaplan.js"></script>
+<script src="js/kurgular.js"></script>
+<script src="js/oyunlar.js"></script>
+</body>
+</html>

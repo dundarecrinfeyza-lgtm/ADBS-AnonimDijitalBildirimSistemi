@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rehberlik Paneli - ADBS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="kabarciklar" id="kabarciklar" aria-hidden="true"></div>
+
+<header class="ust">
+  <div class="ust-ic">
+    <h1>Rehberlik Paneli</h1>
+    <p class="alt">Anonim Dijital Bilgi Sistemi &middot; yalnızca okul rehberlik servisi kullanımı içindir</p>
+  </div>
+</header>
+
+<main>
+
+  <div class="kart" id="girisKart">
+    <h2>Giriş</h2>
+    <h3>E-posta</h3>
+    <input type="email" id="eposta" autocomplete="username" placeholder="rehberlik@okul.meb.k12.tr">
+    <h3>Parola</h3>
+    <input type="password" id="parola" autocomplete="current-password">
+    <p></p>
+    <button id="giris">Giriş Yap</button>
+    <p class="ipucu" id="girisDurum"></p>
+  </div>
+
+  <div id="panel" class="gizli">
+    <div class="sekmeler">
+      <button id="sekmeBildirim" class="etkin">Bildirimler</button>
+      <button id="sekmeIklim" class="ikincil">Okul İklimi Özeti</button>
+      <button id="cikis" class="ikincil" style="margin-left:auto">Çıkış</button>
+    </div>
+
+    <div id="bildirimSekmesi">
+      <div class="kart">
+        <h2>Bildirimler</h2>
+        <p class="ipucu" id="ozet"></p>
+        <div class="uyari">
+          Bu ekrandaki hiçbir kayıt öğrencinin gerçek kimliğini içermez. Yanıtlar takma ada
+          yazılır. Tek bir bildirim, hakkında işlem yapılacak bir öğrenci için tek başına
+          dayanak sayılmaz; sistem erken fark etme amacı taşır.
+        </div>
+        <div id="liste"></div>
+      </div>
+    </div>
+
+    <div id="iklimSekmesi" class="gizli">
+      <div class="kart">
+        <h2>Okul İklimi Özeti</h2>
+        <div class="uyari">
+          Bu özet yalnızca toplu sayı gösterir, bildirim metinlerini içermez.
+          Bir kategorideki bildirim sayısı <strong id="kDeger"></strong> değerinin altındaysa
+          sayı gösterilmez, "&lt;5" yazılır. Böylece küçük gruplarda bireyin dolaylı yoldan
+          tanınması önlenir (k-anonimlik; Sweeney, 2002).
+        </div>
+        <h3>Zorbalık türüne göre dağılım</h3>
+        <div id="iklimTur"></div>
+        <h3>Yere göre dağılım</h3>
+        <div id="iklimYer"></div>
+        <h3>Sınıf düzeyine göre dağılım</h3>
+        <div id="iklimSinif"></div>
+        <h3>Süreye göre dağılım</h3>
+        <div id="iklimSure"></div>
+        <h3>Bildirilen etkiler</h3>
+        <div id="iklimEtki"></div>
+        <h3>Zaman dilimine göre dağılım</h3>
+        <div id="iklimZaman"></div>
+        <h3>Bildirmeme nedenlerine göre dağılım</h3>
+        <div id="iklimNeden"></div>
+        <h3>Uygulama değerlendirme ortalamaları</h3>
+        <div id="iklimPuan"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer><strong>ADBS</strong> &middot; Anonim Dijital Bilgi Sistemi &middot; TÜBİTAK 2204-A proje çalışması</footer>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/arkaplan.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yanıtımı Sorgula - ADBS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="kabarciklar" id="kabarciklar" aria-hidden="true"></div>
+
+<header class="ust">
+  <div class="ust-ic">
+    <h1>ADBS</h1>
+    <nav class="menu">
+      <a href="index.html">Bildirim</a>
+      <a href="oyunlar.html">Oyunlar</a>
+    </nav>
+    <p class="alt">Anonim Dijital Bilgi Sistemi &middot; Yanıt sorgulama</p>
+  </div>
+</header>
+
+<main>
+  <div class="kart gel">
+    <h2>Bilgilerini gir</h2>
+    <h3>Takma adın</h3>
+    <input type="text" id="takmaAd" autocomplete="off" placeholder="bildirim gönderirken yazdığın takma ad">
+    <h3>Erişim kodun</h3>
+    <input type="text" id="kod" autocomplete="off" placeholder="örnek: mavi-kopru-kedi-47">
+    <p class="ipucu">Büyük küçük harf farkı önemli değil. Kod bizde açık hâlde saklanmaz. Yalnızca girdiğin kodun özeti,
+    kayıttaki özetle karşılaştırılır. Bu yüzden kodu kaybedersen yeniden oluşturamayız.</p>
+    <p></p>
+    <button id="sorgula">Yanıtımı Göster</button>
+    <p class="ipucu" id="durum"></p>
+  </div>
+
+  <div class="kart gizli" id="sonucKart">
+    <h2>Bildirimin</h2>
+    <p><strong>Takma ad:</strong> <span id="sTakma"></span><br>
+       <strong>Gönderim günü:</strong> <span id="sGun"></span><br>
+       <strong>Durum:</strong> <span id="sDurum"></span></p>
+    <h3>Rehber öğretmenin yanıtı</h3>
+    <div id="sYanit"></div>
+  </div>
+</main>
+
+<footer><strong>ADBS</strong> &middot; Anonim Dijital Bilgi Sistemi &middot; TÜBİTAK 2204-A proje çalışması<br>
+  Acil durumda <strong>ALO 183</strong> &middot; <strong>112</strong></footer>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/arkaplan.js"></script>
+<script src="js/yanitlarim.js"></script>
+</body>
+</html>
