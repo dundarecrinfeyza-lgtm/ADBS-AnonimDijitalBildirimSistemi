@@ -57,6 +57,15 @@ const Store = (function () {
         ...(secenekler.headers || {})
       }
     });
+    if (yanit.status === 401 || yanit.status === 403) {
+      if (sessionStorage.getItem("gs_token")) {
+        sessionStorage.removeItem("gs_token");
+        sessionStorage.removeItem("gs_giris");
+        const hata = new Error("Oturum süresi doldu");
+        hata.oturumBitti = true;
+        throw hata;
+      }
+    }
     if (!yanit.ok) throw new Error("Sunucu hatası: " + yanit.status);
     const govde = await yanit.text();
     return govde ? JSON.parse(govde) : null;

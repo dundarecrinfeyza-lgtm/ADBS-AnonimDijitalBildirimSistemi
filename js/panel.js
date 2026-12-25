@@ -29,9 +29,29 @@ async function paneliAc() {
   girisKart.classList.add("gizli");
   panel.classList.remove("gizli");
   document.getElementById("kDeger").textContent = CONFIG.enKucukGrup;
-  bildirimler = await Store.bildirimleriGetir();
-  listeyiCiz();
-  iklimiCiz();
+  try {
+    bildirimler = await Store.bildirimleriGetir();
+    listeyiCiz();
+    iklimiCiz();
+  } catch (hata) {
+    if (hata.oturumBitti) {
+      girisiGoster("Oturum süresi doldu. Bildirimler yerinde duruyor, yeniden giriş yap.");
+    } else {
+      document.getElementById("liste").innerHTML =
+        '<div class="acil-kutu"><strong>Bildirimler yüklenemedi.</strong> ' +
+        kacirmadanYaz(hata.message) +
+        " Bu bir bağlantı sorunudur; veriler veri tabanında durmaya devam eder.</div>";
+    }
+  }
+}
+
+function girisiGoster(mesaj) {
+  Store.cikisYap();
+  panel.classList.add("gizli");
+  girisKart.classList.remove("gizli");
+  const durum = document.getElementById("girisDurum");
+  durum.textContent = mesaj || "";
+  durum.style.color = "var(--kirmizi)";
 }
 
 if (Store.girisVarMi()) paneliAc();
@@ -152,9 +172,17 @@ function listeyiCiz() {
       if (metin.length < 5) { alan.focus(); return; }
       dugme.disabled = true;
       dugme.textContent = "Kaydediliyor...";
-      await Store.yanitla(id, metin);
-      bildirimler = await Store.bildirimleriGetir();
-      listeyiCiz();
+      try {
+        await Store.yanitla(id, metin);
+        bildirimler = await Store.bildirimleriGetir();
+        listeyiCiz();
+      } catch (hata) {
+        if (hata.oturumBitti) { girisiGoster("Oturum süresi doldu. Yanıtın kaydedilmedi, yeniden giriş yapıp tekrar dene."); return; }
+        dugme.disabled = false;
+        dugme.textContent = "Yanıtı Kaydet";
+        alan.insertAdjacentHTML("afterend",
+          '<p class="ipucu" style="color:var(--kirmizi)">Kaydedilemedi: ' + kacirmadanYaz(hata.message) + "</p>");
+      }
     });
   });
 }

@@ -96,18 +96,15 @@ function sonEkran(baslik, metin, rekorMetni, kutla) {
 
 const SAHNE_SAYISI = 4;
 
-const SOHBET_SURE = 10;
-
 const sohbetKutu   = document.getElementById("sohbet");
 const secimAlani   = document.getElementById("secimAlani");
 let sohbetSahne = 0, destekPuan = 0, riskPuan = 0;
 let SOHBET = [];
-let sohbetZamanlayicilar = [], secimSayacID = null, secimKalan = 0, secimKilit = false;
+let sohbetZamanlayicilar = [], secimKilit = false;
 
 function sohbetTemizle() {
   sohbetZamanlayicilar.forEach(clearTimeout);
   sohbetZamanlayicilar = [];
-  clearInterval(secimSayacID);
 }
 
 function karistir(dizi) {
@@ -219,27 +216,11 @@ function secenekleriGoster(indeks) {
     kap.appendChild(d);
   });
 
-  secimKalan = SOHBET_SURE;
-  const cubuk = document.getElementById("secimSureCubuk");
-  cubuk.style.transition = "none"; cubuk.style.width = "100%";
-  void cubuk.offsetWidth; cubuk.style.transition = "width .95s linear";
-
-  clearInterval(secimSayacID);
-  secimSayacID = setInterval(() => {
-    if (document.hidden) return;
-    secimKalan--;
-    cubuk.style.width = (secimKalan / SOHBET_SURE) * 100 + "%";
-    if (secimKalan <= 0) {
-      clearInterval(secimSayacID);
-      secimYap({ m: "(sustun)", yaz: null, ozel: false, destek: -1, risk: 0, zamanAsimi: true });
-    }
-  }, 1000);
 }
 
 function secimYap(sec) {
   if (secimKilit) return;
   secimKilit = true;
-  clearInterval(secimSayacID);
   secimAlani.classList.add("gizli");
 
   destekPuan += sec.destek;
@@ -248,9 +229,7 @@ function secimYap(sec) {
   if (sec.yaz) {
     balonEkle("Sen", sec.yaz, sec.ozel ? "ozel" : "giden");
   } else {
-    balonEkle("", sec.zamanAsimi
-      ? "Süre doldu. Sohbet sensiz devam etti."
-      : "Hiçbir şey yazmadın.", "sistem");
+    balonEkle("", "Hiçbir şey yazmadın.", "sistem");
   }
 
   const tepkiler = SOHBET[sohbetSahne].tepki || [];
